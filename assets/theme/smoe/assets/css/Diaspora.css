@@ -503,11 +503,34 @@ details {
                 position: relative;
                 margin: 30px;
                 font-size: 20px;
-                background: linear-gradient(currentColor, currentColor) no-repeat right bottom / 0 2px;
-                transition: background-size var(--dur) var(--ease);
+                /* 下划线从鼠标进入的一侧长出、朝离开的一侧收回（纯 CSS）：链接里的两个空 <i> 是左右半宽的感应区，
+                   :has() 看鼠标在左半，下划线就从左边起，否则从右边起；松开 hover 后 background-position 延迟 --dur 才切回右边，
+                   所以收回时仍朝着离开的那一侧 */
+                background: linear-gradient(var(--c-purple), var(--c-purple)) no-repeat right bottom / 0 2px;
+                transition: background-size var(--dur) var(--ease), background-position 0s var(--dur);
+
+                & i {
+                    position: absolute;
+                    top: 0;
+                    bottom: 0;
+                    width: 50%;
+
+                    &:first-child {
+                        left: 0;
+                    }
+
+                    &:last-child {
+                        right: 0;
+                    }
+                }
+
+                &:has(i:first-child:hover) {
+                    background-position: left bottom;
+                }
 
                 &:hover {
                     background-size: 100% 2px;
+                    transition: background-size var(--dur) var(--ease);
                 }
             }
         }

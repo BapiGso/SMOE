@@ -8,7 +8,7 @@
         <ul>
             {{- range site.Menus.main }}
             <li id="{{ path.Base .URL }}">
-                <a @click.prevent="ajaxPost($el.href)" href="{{ partial "url.html" .URL }}" class="pagelist">{{ .Name }}</a>
+                <a @click.prevent="ajaxPost($el.href)" href="{{ partial "url.html" .URL }}" class="pagelist"><i></i><i></i>{{ .Name }}</a>
             </li>
             {{- end }}
         </ul>
