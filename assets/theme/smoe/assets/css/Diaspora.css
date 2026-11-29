@@ -806,6 +806,15 @@ aside {
                 }
             }
 
+            /* 聚焦时占位字向左上浮起并缩小 */
+            & input::placeholder {
+                transition: transform var(--dur) var(--ease);
+            }
+
+            & input:focus::placeholder {
+                transform: translate(-16px, -16px) scale(.8);
+            }
+
             & button {
                 cursor: pointer;
                 letter-spacing: 5px;
