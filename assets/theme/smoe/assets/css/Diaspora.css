@@ -330,6 +330,7 @@ main {
 
             & img {
                 position: sticky;
+                width: auto; /* 模板给 img 写了 width/height 属性（只为按比例占位），宽度仍由高度决定 */
                 height: 100%;
                 z-index: 10;
             }

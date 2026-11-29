@@ -1,9 +1,16 @@
 {{- $link := partial "url.html" .RelPermalink -}}
 {{- $auto := index (partialCached "covers.html" site) .RelPermalink | default "" -}}
 {{- $st := partial "stats.html" . -}}
+{{- /* 占位尺寸：量出最终显示的那张封面（显式封面文件存在就用它，否则是 onerror 回退的自动封面），写进 img 的 width/height，
+       图片没加载完时浏览器也能按比例留位，卡片不会跳。images.Config 是 Hugo 自带的，只读文件头；量不出就不写。 */ -}}
+{{- $file := "" -}}
+{{- with .Params.cover }}{{ if os.FileExists (printf "uploads/background%s" .) }}{{ $file = printf "uploads/background%s" . }}{{ end }}{{ end -}}
+{{- if and (not $file) $auto }}{{ $file = printf "uploads/background/%s" (path.Base $auto) }}{{ end -}}
+{{- $size := false -}}
+{{- with $file }}{{ with try (images.Config .) }}{{ with .Value }}{{ $size = . }}{{ end }}{{ end }}{{ end -}}
 <li>
     <a @click.prevent="ajaxPost($el.href)" href="{{ $link }}" title="{{ .Title }}">
-        <img src="{{ with .Params.cover }}/usr/uploads/background{{ . }}{{ else }}{{ $auto }}{{ end }}" {{ if and .Params.cover $auto }}onerror="this.onerror=null;this.src='{{ $auto }}'"{{ end }} alt="illustration" loading="lazy">
+        <img src="{{ with .Params.cover }}/usr/uploads/background{{ . }}{{ else }}{{ $auto }}{{ end }}" {{ if and .Params.cover $auto }}onerror="this.onerror=null;this.src='{{ $auto }}'"{{ end }} {{ with $size }}width="{{ .Width }}" height="{{ .Height }}" {{ end }}alt="illustration" loading="lazy">
     </a>
     <div>
         <p>{{ .Date | time.Format "January 02, 2006" }}</p>
