@@ -9,16 +9,20 @@
     {{- if not $items }}
     <p>暂时没有取到番剧数据，稍后再来看看吧</p>
     {{- else }}
+    {{- $watched := slice }}{{- $wish := slice }}
+    {{- range $items }}
+        {{- if eq (int .type) 1 }}{{ $wish = $wish | append . }}{{ else }}{{ $watched = $watched | append . }}{{ end }}
+    {{- end }}
     <section aria-label="看过">
-        <h2>看过</h2>
+        <h2>看过<span>{{ len $watched }}</span></h2>
         <ul>
-            {{- range $items }}{{ if ne (int .type) 1 }}{{ partial "bangumi-item.html" . }}{{ end }}{{ end }}
+            {{- range $watched }}{{ partial "bangumi-item.html" . }}{{ end }}
         </ul>
     </section>
     <section aria-label="想看">
-        <h2>想看</h2>
+        <h2>想看<span>{{ len $wish }}</span></h2>
         <ul>
-            {{- range $items }}{{ if eq (int .type) 1 }}{{ partial "bangumi-item.html" . }}{{ end }}{{ end }}
+            {{- range $wish }}{{ partial "bangumi-item.html" . }}{{ end }}
         </ul>
     </section>
     {{- end }}

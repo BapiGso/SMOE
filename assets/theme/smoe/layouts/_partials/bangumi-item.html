@@ -1,4 +1,5 @@
 {{- $s := .subject }}
+{{- $year := "" }}{{- with $s.date }}{{ if ge (len .) 4 }}{{ $year = substr . 0 4 }}{{ end }}{{ end }}
 <li>
     <a href="//bgm.tv/subject/{{ .subject_id }}" target="_blank" rel="noopener">
         <figure>
@@ -7,7 +8,6 @@
             <figcaption>
                 {{- if and $s.name_cn (ne $s.name_cn $s.name) }}<em>{{ $s.name }}</em>{{ end }}
                 <small>
-                    {{- if $s.score }}<span>{{ printf "%.1f" (float $s.score) }}</span>{{ end }}
                     {{- if $s.eps }}<span>{{ $s.eps }}话</span>{{ end }}
                     {{- if $s.date }}<span>{{ $s.date }}</span>{{ end }}
                 </small>
@@ -15,5 +15,8 @@
             </figcaption>
         </figure>
         <strong>{{ or $s.name_cn $s.name }}</strong>
+        {{- if or $year $s.eps }}
+        <span class="meta">{{ $year }}{{ if and $year $s.eps }} · {{ end }}{{ if $s.eps }}{{ $s.eps }}话{{ end }}</span>
+        {{- end }}
     </a>
 </li>
