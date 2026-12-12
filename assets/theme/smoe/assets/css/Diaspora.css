@@ -529,18 +529,6 @@ details {
         }
     }
 
-    &::details-content {
-        width: 100vw;
-        height: 100vh;
-        margin-left: -4vw;
-        margin-top: -130vh;
-        overflow: hidden;
-        transition:
-            margin-top var(--dur-l) var(--ease),
-            opacity var(--dur-l) var(--ease),
-            content-visibility var(--dur-l) allow-discrete;
-    }
-
     & div {
         display: flex;
         flex-direction: column;
@@ -607,6 +595,19 @@ details {
             vertical-align: middle;
             color: var(--c-text);
         }
+    }
+
+    /* 放在最后：不认识 ::details-content 的旧内核（Chromium 130 及以前，如 Thorium）会把这条连同后面的同级规则一起丢掉 */
+    &::details-content {
+        width: 100vw;
+        height: 100vh;
+        margin-left: -4vw;
+        margin-top: -130vh;
+        overflow: hidden;
+        transition:
+            margin-top var(--dur-l) var(--ease),
+            opacity var(--dur-l) var(--ease),
+            content-visibility var(--dur-l) allow-discrete;
     }
 }
 
