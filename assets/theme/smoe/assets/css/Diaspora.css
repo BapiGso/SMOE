@@ -333,6 +333,24 @@ main {
                 width: auto; /* 模板给 img 写了 width/height 属性（只为按比例占位），宽度仍由高度决定 */
                 height: 100%;
                 z-index: 10;
+                transition: opacity var(--dur) var(--ease);
+            }
+
+            /* 封面已由 WebGL 接手（Smoe.js 的 smoeStage）：原生图片变透明，只留下占位和点击；
+               这张卡片自己的画布叠在图片上，跟着页面一起原生滚动，不会和文字错位 */
+            & > a[data-stage-ready="1"] {
+                position: relative;
+
+                & img {
+                    opacity: 0;
+                }
+
+                & > canvas {
+                    position: absolute;
+                    z-index: 10;
+                    display: block;
+                    pointer-events: none;
+                }
             }
 
             &:nth-child(even) {
